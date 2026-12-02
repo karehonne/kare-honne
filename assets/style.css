@@ -1,0 +1,139 @@
+/* 彼のホンネ
+   コンセプト：男友達に聞いた答えを、ノートに正の字で数えていく。
+   色：ボールペンの青、赤ペン、鉛筆のグレー、ノートの罫線 */
+:root {
+  --paper: #ffffff;
+  --rule: #dfe6f2;       /* ノートの罫線 */
+  --ink: #1f2a44;        /* 本文 */
+  --pen: #2348a8;        /* 青いボールペン */
+  --red: #d33a3a;        /* 赤ペン（正の字と大事なところだけ） */
+  --pencil: #6b6f78;     /* 補足 */
+  --marker: #fff1a8;     /* 蛍光ペン（答えの一行だけ） */
+  --hand: "Klee One", "Hiragino Maru Gothic ProN", cursive;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --line: 2rem;          /* 罫線の間隔＝本文の行の高さ */
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line) - 1px),
+    var(--rule) calc(var(--line) - 1px),
+    var(--rule) var(--line)
+  );
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: var(--line);
+}
+
+a { color: var(--pen); text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+
+.page { max-width: 640px; margin: 0 auto; padding: 0 22px; }
+
+/* ヘッダー：ノートの表紙に書いた名前くらいの控えめさ */
+.site-header { padding: 18px 0 0; }
+.site-header .page { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.logo { font-family: var(--hand); font-weight: 600; font-size: 1.5rem; color: var(--ink); text-decoration: none; }
+.site-nav { display: flex; gap: 18px; font-size: 0.88rem; }
+.site-nav a { color: var(--pencil); }
+
+/* 見出しは手書き */
+h1, h2, h3 { font-family: var(--hand); font-weight: 600; color: var(--ink); }
+h1 { font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.35; margin: 2.5rem 0 1rem; }
+h2 { font-size: 1.45rem; line-height: var(--line); margin: 3rem 0 1rem; }
+h3 { font-size: 1.15rem; line-height: var(--line); margin: 2rem 0 0.5rem; }
+p { margin: 0 0 var(--line); }
+.small { font-size: 0.88rem; color: var(--pencil); }
+
+/* トップ：今聞いている質問（メモ用紙を一枚だけ貼る） */
+.memo {
+  position: relative;
+  background: #fffdf2;
+  border: 1px solid #ebe3c4;
+  padding: 1.4rem 1.4rem 1.1rem;
+  margin: 1rem 0 2.5rem;
+  transform: rotate(-1deg);
+  box-shadow: 0 2px 0 #ebe3c4;
+}
+.memo::before {               /* マスキングテープ */
+  content: "";
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 90px; height: 22px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(35, 72, 168, 0.18);
+}
+.memo .q { font-family: var(--hand); font-size: 1.3rem; line-height: 1.6; margin: 0 0 0.8rem; color: var(--pen); }
+.memo .count { margin: 0; font-size: 0.92rem; }
+
+/* 正の字 */
+.tally { font-family: var(--hand); color: var(--red); font-size: 1.35rem; letter-spacing: 0.08em; }
+
+/* 記事一覧：カードではなくノートの行 */
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+.entries a { display: block; text-decoration: none; color: var(--ink); }
+.entries .t { font-weight: 700; }
+.entries .s { display: block; font-size: 0.85rem; color: var(--pencil); }
+.entries a:hover .t { color: var(--pen); text-decoration: underline; }
+
+/* 記事 */
+.article-meta { font-size: 0.85rem; color: var(--pencil); margin-top: 2rem; }
+.article-meta + h1 { margin-top: 0.5rem; }
+
+/* 答え：蛍光ペンを引いた一行 */
+.answer { margin: 1.5rem 0 2rem; }
+.answer .hl {
+  font-weight: 700;
+  font-size: 1.08rem;
+  background: linear-gradient(transparent 55%, var(--marker) 55%);
+}
+
+/* ランキング：番号は赤ペンの手書き */
+.rank { list-style: none; margin: 0; padding: 0; }
+.rank li { padding: 0.75rem 0 0.5rem; border-bottom: 1px dashed var(--rule); }
+.rank .row { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.rank .no { font-family: var(--hand); color: var(--red); font-size: 1.5rem; min-width: 2.2em; }
+.rank .name { font-weight: 700; }
+.rank .num { margin-left: auto; font-size: 0.88rem; color: var(--pencil); }
+.rank .voice { margin: 0.3rem 0 0; font-size: 0.92rem; color: var(--pencil); }
+.rank .shop { margin: 0.2rem 0 0; font-size: 0.85rem; }
+
+/* まだ集計中のとき */
+.waiting { font-family: var(--hand); color: var(--pencil); font-size: 1.1rem; margin: 0.5rem 0 2rem; }
+
+/* 表 */
+.table-wrap { overflow-x: auto; margin-bottom: var(--line); }
+table { border-collapse: collapse; width: 100%; background: var(--paper); font-size: 0.9rem; }
+th, td { border: 1px solid var(--rule); padding: 0.4rem 0.7rem; text-align: left; white-space: nowrap; }
+th { font-weight: 700; }
+
+/* ボタン：ペンで囲ったリンク */
+.ask {
+  display: inline-block;
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--pen);
+  text-decoration: none;
+  border: 2px solid var(--pen);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* 手で書いた丸 */
+  padding: 0.35rem 1.4rem;
+  background: var(--paper);
+}
+.ask:hover { background: #eef2fb; }
+
+/* フッター */
+.site-footer { margin-top: 4rem; padding: 1.5rem 0 3rem; font-size: 0.82rem; color: var(--pencil); background: var(--paper); }
+.site-footer .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.site-footer a { color: var(--pencil); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
