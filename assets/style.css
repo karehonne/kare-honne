@@ -1,139 +1,94 @@
-/* 彼のホンネ
-   コンセプト：男友達に聞いた答えを、ノートに正の字で数えていく。
-   色：ボールペンの青、赤ペン、鉛筆のグレー、ノートの罫線 */
+/* 彼のホンネ：女性向けWebマガジン風 */
 :root {
-  --paper: #ffffff;
-  --rule: #dfe6f2;       /* ノートの罫線 */
-  --ink: #1f2a44;        /* 本文 */
-  --pen: #2348a8;        /* 青いボールペン */
-  --red: #d33a3a;        /* 赤ペン（正の字と大事なところだけ） */
-  --pencil: #6b6f78;     /* 補足 */
-  --marker: #fff1a8;     /* 蛍光ペン（答えの一行だけ） */
-  --hand: "Klee One", "Hiragino Maru Gothic ProN", cursive;
-  --body: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  --line: 2rem;          /* 罫線の間隔＝本文の行の高さ */
+  --text: #3a3340;
+  --sub: #8a8390;
+  --line: #f0e6e9;
+  --pink: #e06c8b;
+  --pink-soft: #fbe9ed;
+  --pink-mid: #f6d3dc;
+  --lav: #efebf8;
+  --round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  --body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
 }
-
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.9; letter-spacing: 0.03em; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 
-body {
-  margin: 0;
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--line) - 1px),
-    var(--rule) calc(var(--line) - 1px),
-    var(--rule) var(--line)
-  );
-  font-family: var(--body);
-  font-size: 16px;
-  line-height: var(--line);
-}
+.page { max-width: 680px; margin: 0 auto; padding: 0 18px; }
 
-a { color: var(--pen); text-underline-offset: 4px; }
-a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+/* ヘッダー */
+.site-header { text-align: center; padding: 22px 0 0; }
+.logo { font-family: var(--round); font-weight: 700; font-size: 1.7rem; color: var(--text); text-decoration: none; letter-spacing: 0.12em; }
+.tagline { margin: 2px 0 14px; font-size: 0.78rem; color: var(--sub); }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); justify-content: center; }
+.cats a { flex: none; font-size: 0.82rem; text-decoration: none; padding: 3px 14px; border-radius: 999px; background: var(--pink-soft); color: var(--pink); font-weight: 700; }
+.cats a.off { background: #f6f4f7; color: var(--sub); font-weight: 400; }
 
-.page { max-width: 640px; margin: 0 auto; padding: 0 22px; }
+/* 見出し */
+h1, h2, h3 { font-family: var(--round); font-weight: 700; }
+.sec-title { font-size: 1.1rem; margin: 36px 0 14px; display: flex; align-items: center; gap: 10px; }
+.sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-/* ヘッダー：ノートの表紙に書いた名前くらいの控えめさ */
-.site-header { padding: 18px 0 0; }
-.site-header .page { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.logo { font-family: var(--hand); font-weight: 600; font-size: 1.5rem; color: var(--ink); text-decoration: none; }
-.site-nav { display: flex; gap: 18px; font-size: 0.88rem; }
-.site-nav a { color: var(--pencil); }
+/* トップの大きい記事 */
+.feature { display: block; text-decoration: none; margin-top: 22px; }
+.feature .thumb { border-radius: 16px; overflow: hidden; }
+.feature .tag { display: inline-block; margin-top: 12px; }
+.feature h2 { font-size: 1.3rem; line-height: 1.55; margin: 6px 0 4px; }
+.meta { font-size: 0.78rem; color: var(--sub); }
+.tag { font-size: 0.72rem; color: #fff; background: var(--pink); border-radius: 4px; padding: 1px 8px; font-weight: 700; }
 
-/* 見出しは手書き */
-h1, h2, h3 { font-family: var(--hand); font-weight: 600; color: var(--ink); }
-h1 { font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.35; margin: 2.5rem 0 1rem; }
-h2 { font-size: 1.45rem; line-height: var(--line); margin: 3rem 0 1rem; }
-h3 { font-size: 1.15rem; line-height: var(--line); margin: 2rem 0 0.5rem; }
-p { margin: 0 0 var(--line); }
-.small { font-size: 0.88rem; color: var(--pencil); }
+/* アンケート募集カード */
+.survey-card { background: var(--lav); border-radius: 16px; padding: 18px 20px; }
+.survey-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.survey-card p { margin: 0 0 12px; font-size: 0.9rem; }
+.bar { height: 10px; background: #fff; border-radius: 999px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--pink); border-radius: 999px; }
+.bar-label { font-size: 0.78rem; color: var(--sub); margin-top: 4px; }
+.btn { display: inline-block; margin-top: 14px; background: var(--pink); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 26px; border-radius: 999px; font-size: 0.9rem; }
 
-/* トップ：今聞いている質問（メモ用紙を一枚だけ貼る） */
-.memo {
-  position: relative;
-  background: #fffdf2;
-  border: 1px solid #ebe3c4;
-  padding: 1.4rem 1.4rem 1.1rem;
-  margin: 1rem 0 2.5rem;
-  transform: rotate(-1deg);
-  box-shadow: 0 2px 0 #ebe3c4;
-}
-.memo::before {               /* マスキングテープ */
-  content: "";
-  position: absolute;
-  top: -12px; left: 50%;
-  width: 90px; height: 22px;
-  transform: translateX(-50%) rotate(2deg);
-  background: rgba(35, 72, 168, 0.18);
-}
-.memo .q { font-family: var(--hand); font-size: 1.3rem; line-height: 1.6; margin: 0 0 0.8rem; color: var(--pen); }
-.memo .count { margin: 0; font-size: 0.92rem; }
+/* 記事一覧（横並びカード） */
+.list { list-style: none; padding: 0; margin: 0; }
+.list a { display: flex; gap: 14px; text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.list .thumb { flex: none; width: 110px; border-radius: 10px; overflow: hidden; }
+.list .t { font-weight: 700; font-size: 0.95rem; line-height: 1.6; display: block; margin: 4px 0; }
 
-/* 正の字 */
-.tally { font-family: var(--hand); color: var(--red); font-size: 1.35rem; letter-spacing: 0.08em; }
+/* 記事ページ */
+.article-head { margin-top: 24px; }
+.article-head h1 { font-size: 1.45rem; line-height: 1.55; margin: 10px 0 8px; }
+.writer { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--sub); margin-bottom: 16px; }
+.writer .icon { width: 28px; height: 28px; border-radius: 50%; background: var(--pink-mid); display: grid; place-items: center; font-family: var(--round); color: var(--pink); font-weight: 700; font-size: 0.8rem; }
+.article-thumb { border-radius: 16px; overflow: hidden; margin-bottom: 18px; }
+.lead { margin-bottom: 20px; }
+.point { border: 2px solid var(--pink-mid); border-radius: 14px; padding: 14px 18px; margin: 20px 0; }
+.point .label { font-family: var(--round); font-weight: 700; color: var(--pink); font-size: 0.9rem; }
+.point p { margin: 4px 0 0; }
+.toc { background: #faf8fb; border-radius: 14px; padding: 14px 18px; margin: 20px 0; font-size: 0.9rem; }
+.toc .label { font-family: var(--round); font-weight: 700; }
+.toc ol { margin: 6px 0 0; padding-left: 1.4em; }
+.toc a { color: var(--text); }
+.article h2 { font-size: 1.15rem; background: var(--pink-soft); border-radius: 10px; padding: 8px 14px; margin: 36px 0 14px; }
+.waiting { color: var(--sub); text-align: center; padding: 22px; border: 1px dashed var(--pink-mid); border-radius: 14px; }
 
-/* 記事一覧：カードではなくノートの行 */
-.entries { list-style: none; margin: 0; padding: 0; }
-.entries li { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
-.entries a { display: block; text-decoration: none; color: var(--ink); }
-.entries .t { font-weight: 700; }
-.entries .s { display: block; font-size: 0.85rem; color: var(--pencil); }
-.entries a:hover .t { color: var(--pen); text-decoration: underline; }
-
-/* 記事 */
-.article-meta { font-size: 0.85rem; color: var(--pencil); margin-top: 2rem; }
-.article-meta + h1 { margin-top: 0.5rem; }
-
-/* 答え：蛍光ペンを引いた一行 */
-.answer { margin: 1.5rem 0 2rem; }
-.answer .hl {
-  font-weight: 700;
-  font-size: 1.08rem;
-  background: linear-gradient(transparent 55%, var(--marker) 55%);
-}
-
-/* ランキング：番号は赤ペンの手書き */
-.rank { list-style: none; margin: 0; padding: 0; }
-.rank li { padding: 0.75rem 0 0.5rem; border-bottom: 1px dashed var(--rule); }
-.rank .row { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
-.rank .no { font-family: var(--hand); color: var(--red); font-size: 1.5rem; min-width: 2.2em; }
+/* ランキング */
+.rank { list-style: none; padding: 0; margin: 0; }
+.rank li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rank .head { display: flex; align-items: center; gap: 10px; }
+.rank .no { width: 32px; height: 32px; border-radius: 50%; background: var(--pink); color: #fff; display: grid; place-items: center; font-family: var(--round); font-weight: 700; flex: none; }
 .rank .name { font-weight: 700; }
-.rank .num { margin-left: auto; font-size: 0.88rem; color: var(--pencil); }
-.rank .voice { margin: 0.3rem 0 0; font-size: 0.92rem; color: var(--pencil); }
-.rank .shop { margin: 0.2rem 0 0; font-size: 0.85rem; }
+.rank .num { margin-left: auto; font-size: 0.82rem; color: var(--sub); }
+.rank .voice { margin: 8px 0 0; background: #faf8fb; border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; }
+.rank .shop { margin: 8px 0 0; font-size: 0.85rem; }
 
-/* まだ集計中のとき */
-.waiting { font-family: var(--hand); color: var(--pencil); font-size: 1.1rem; margin: 0.5rem 0 2rem; }
+.small { font-size: 0.8rem; color: var(--sub); }
 
-/* 表 */
-.table-wrap { overflow-x: auto; margin-bottom: var(--line); }
-table { border-collapse: collapse; width: 100%; background: var(--paper); font-size: 0.9rem; }
-th, td { border: 1px solid var(--rule); padding: 0.4rem 0.7rem; text-align: left; white-space: nowrap; }
-th { font-weight: 700; }
-
-/* ボタン：ペンで囲ったリンク */
-.ask {
-  display: inline-block;
-  font-family: var(--hand);
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: var(--pen);
-  text-decoration: none;
-  border: 2px solid var(--pen);
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* 手で書いた丸 */
-  padding: 0.35rem 1.4rem;
-  background: var(--paper);
-}
-.ask:hover { background: #eef2fb; }
+/* 本文ページ（about・プライバシー） */
+.plain h1 { font-size: 1.35rem; margin: 28px 0 14px; }
+.plain h2 { font-size: 1.05rem; margin: 28px 0 8px; }
 
 /* フッター */
-.site-footer { margin-top: 4rem; padding: 1.5rem 0 3rem; font-size: 0.82rem; color: var(--pencil); background: var(--paper); }
-.site-footer .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.site-footer a { color: var(--pencil); }
-
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.site-footer { margin-top: 56px; background: var(--pink-soft); padding: 26px 0 40px; text-align: center; font-size: 0.78rem; color: var(--sub); }
+.site-footer .logo { font-size: 1.1rem; }
+.site-footer nav { margin: 10px 0; display: flex; justify-content: center; gap: 16px; }
+.site-footer a { color: var(--sub); }
