@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- 自分のアクセスを数えない設定：?notrack=1 で開くと、そのブラウザでは計測しない（?notrack=0 で解除） -->
+<script>
+  try {
+    var q = location.search;
+    if (q.indexOf('notrack=1') > -1) localStorage.setItem('kh_notrack', '1');
+    if (q.indexOf('notrack=0') > -1) localStorage.removeItem('kh_notrack');
+    if (localStorage.getItem('kh_notrack') === '1') window['ga-disable-G-HRRZ31FV6M'] = true;
+  } catch (e) {}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HRRZ31FV6M"></script>
 <script>
